@@ -1,128 +1,123 @@
-\documentclass[10.5pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
-\usepackage[top=1.6cm,bottom=1.6cm,left=2.0cm,right=2.0cm]{geometry}
+\usepackage[top=1.8cm,bottom=1.8cm,left=2.0cm,right=2.0cm]{geometry}
 \usepackage{booktabs}
 \usepackage{tabularx}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3.5pt}
+\setlength{\parskip}{4pt}
 
 \begin{document}
 
+%-------- EN-TETE --------
 \begin{center}
-    {\footnotesize ENSIIE \quad$\cdot$\quad Projet d'ANDO \quad$\cdot$\quad Novembre 2026}\\[6pt]
-    {\Large\bfseries Les cinq postes historiques de la NBA\\ \vspace{1pt} \`a l'\'epreuve du tir \`a 3 points}\\[3pt]
-    {\normalsize\bfseries Fiche interm\'ediaire de description des donn\'ees}\\[4pt]
-    {\small Corentin SABATIER \quad$\cdot$\quad [Nom du bin\^ome]}
+    {\small ENSIIE \quad$\cdot$\quad Analyse de Donn\'ees (ANDO) \quad$\cdot$\quad Novembre 2026}\\[7pt]
+    {\Large\bfseries Redessiner la carte des postes NBA gr\^ace aux statistiques avanc\'ees}\\[3pt]
+    {\normalsize\itshape \`A l'\'epreuve du tir \`a 3 points : un d\'ecoupage en cinq postes encore pertinent ?}\\[5pt]
+    {\normalsize Corentin SABATIER \quad$\cdot$\quad [Nom du bin\^ome] \qquad --- \qquad \textit{Fiche de cadrage interm\'ediaire}}
 \end{center}
 
-\vspace{1pt}
-
-Durant plusieurs d\'ecennies, la NBA s'est structur\'ee autour d'une r\'epartition rigide en cinq postes (meneur, arri\`ere, ailier, ailier fort, pivot), fond\'ee sur la taille physique et la proximit\'e du panier. L'essor r\'ecent du \emph{Pace \& Space} et la valorisation de l'efficacit\'e g\'eom\'etrique du tir ext\'erieur ont boulevers\'e cette organisation : des pivots mesurant plus de 2,10~m cr\'eent le jeu et tirent derri\`ere l'arc, tandis que des ailiers polyvalents d\'efendent sur toutes les positions.
-
-\begin{center}
-\itshape
-\`A l'\`ere du tir \`a 3 points, dans quelle mesure les 5 postes historiques de la NBA sont-ils devenus obsol\`etes, et quels nouveaux profils de joueurs \'emergent lorsque l'on analyse leurs donn\'ees r\'eelles de jeu ?
-\end{center}
-
-\vspace{1pt}
-\begin{center}
-\textbf{\large D'o\`u viennent les donn\'ees ?}
-\end{center}
+%-------- INTRO --------
 \vspace{-2pt}
-Nous exploitons les statistiques officielles de la saison r\'eguli\`ere 2023--2024 compil\'ees par \emph{Basketball-Reference}. La base regroupe les donn\'ees par match (\emph{Per Game}) et les m\'etriques avanc\'ees de possession (\emph{Advanced Stats}).
+Depuis le milieu des ann\'ees 2010, le basket-ball professionnel nord-am\'ericain (NBA) a engag\'e une r\'evolution tactique profonde. L'optimisation g\'eom\'etrique du tir --- valorisation syst\'ematique du tir \`a 3 points et de la finition au cercle, abandon du mi-distance non rentable --- a contraint chaque profil de joueur \`a \'elargir son registre. Des pivots de 2,10~m cr\'eent d\'esormais le jeu, tirent de loin et prennent des d\'ecisions comme des meneurs ; des ailiers d\'efendent sur toutes les configurations. La nomenclature historique \`a cinq postes (Meneur, Arri\`ere, Ailier, Ailier fort, Pivot) para\^it de plus en plus arbitraire pour d\'ecrire ces r\'ealit\'es fonctionnelles.
 
-Le fichier brut totalise 736 lignes pour 573 joueurs uniques r\'epartis dans 30 franchises. Une ligne correspond aux performances d'un joueur sous le maillot d'une \'equipe pr\'ecise ; un joueur transf\'er\'e en cours de saison appara\^it donc plusieurs fois. Sur les 50 colonnes initiales, nous d\'elaissons les totaux bruts (tributaires du temps de jeu global et du rythme propre \`a chaque \'equipe) pour privil\'egier des ratios normalis\'es par possession ou par tentative.
-
-\vspace{1pt}
+\smallskip
 \begin{center}
-\textbf{\large Quelles variables avons-nous retenues ?}
+    \itshape
+    \`A l'\'ere du tir \`a 3 points, dans quelle mesure les 5 postes historiques de la NBA sont-ils devenus obsol\`etes,\\
+    et quels nouveaux profils de joueurs \'emergent lorsque l'on analyse leurs donn\'ees r\'eelles de jeu ?
 \end{center}
-\vspace{-2pt}
-Nous conservons le poste d\'eclar\'e (\texttt{Pos}), l'\'equipe, ainsi que huit indicateurs quantitatifs majeurs d\'ecrivant le style de jeu, l'efficacit\'e et l'impact global.
+
+%-------- SOURCE & ECHANTILLON --------
+\vspace{2pt}
+\noindent\textbf{\large 1. Source et constitution de l'\'echantillon}
+
+\smallskip
+Nous utilisons les deux tables statistiques publi\'ees par \textit{Basketball-Reference} pour la saison r\'eguli\`ere \textbf{2023--2024} : les moyennes par match (\textit{Per Game}) et les m\'etriques avanc\'ees normalis\'ees sur les possessions (\textit{Advanced Stats}).
+
+Le tableau brut initial totalise \textbf{736 lignes}, couvrant \textbf{30 franchises}. Cette redondance s'explique par les transferts en cours de saison : un joueur ayant port\'e deux maillots appara\^it en deux lignes distinctes, plus une ligne agr\'eg\'ee (\texttt{TOT}). Nous ne conservons que la ligne \texttt{TOT}, ce qui ram\`ene l'effectif \`a \textbf{573 joueurs uniques}. Nous avons \'egalement harmonis\'e les d\'esignations de postes compos\'es (ex.~\texttt{PG-SG} $\rightarrow$ \texttt{PG}).
+
+\smallskip
+\noindent\textit{Choix du seuil de 400 minutes.} \quad Sans filtrage, les statistiques de joueurs au temps de jeu anecdotique produisent des valeurs absurdes. Par exemple, Markquis Nowell affiche un \texttt{BPM} de $+43{,}3$ pour 4 minutes jou\'ees sur toute la saison --- soit th\'eoriquement une meilleure contribution que Nikola Joki\'c. \`A l'oppos\'e, Trey Jemison enregistre $-33{,}9$ en une seule minute. Ces valeurs extr\^emes constitueraient des leviers artificiels d\'esastreux pour l'ACP et le clustering. Le seuil de 400 minutes (soit environ vingt rencontres \`a 20 minutes d'implication) \'ecarte 188 profils anecdotiques sans toucher aux rotations r\'eguli\`eres. L'\'echantillon final retenu est de \textbf{385 joueurs}.
+
+%-------- VARIABLES --------
+\vspace{4pt}
+\noindent\textbf{\large 2. Les variables au c\oe{}ur de l'analyse}
+
+\smallskip
+Les totaux bruts (points, rebonds, passes) d\'ependent du temps de jeu et du rythme de chaque \'equipe (\textit{pace}). Nous leur pr\'ef\'erons des \textbf{ratios normalis\'es par possession ou par tentative}, qui permettent de comparer \'equitablement un titulaire jouant 36 minutes et un remplaçant de qualit\'e jouant 22 minutes.
 
 \vspace{-1pt}
 \begin{center}
 \small
-\begin{tabularx}{\textwidth}{l p{12.2cm}}
+\begin{tabularx}{\textwidth}{@{} l X @{}}
 \toprule
-\textbf{Variable} & \textbf{Ce qu'elle mesure} \\
+\textbf{Indicateur} & \textbf{Ce qu'il capture} \\
 \midrule
-\texttt{3PAr} & \textbf{Fr\'equence \`a 3 points} : part des tirs totaux pris derri\`ere l'arc ($\text{3PA}/\text{FGA}$). \\
-\texttt{TS\%} & \textbf{True Shooting} : efficacit\'e globale au tir int\'egrant tirs \`a 2~pts, 3~pts et lancers-francs. \\
-\texttt{USG\%} & \textbf{Taux d'usage} : estimation du pourcentage de possessions d'\'equipe conclues par le joueur. \\
-\texttt{AST\%} & \textbf{Passes d\'ecisives} : pourcentage de paniers des co\'equipiers assist\'es par ce joueur. \\
-\texttt{TRB\%} & \textbf{Rebonds totaux} : pourcentage des rebonds disponibles capt\'es sur le terrain. \\
-\texttt{BLK\%} & \textbf{Contres} : pourcentage de tirs \`a 2 points adverses contr\'es lors de son passage en jeu. \\
-\texttt{STL\%} & \textbf{Interceptions} : pourcentage de possessions adverses conclues par un ballon vol\'e. \\
-\texttt{BPM} & \textbf{Box Plus/Minus} : diff\'erentiel net de points produit pour 100 possessions vs joueur moyen. \\
+\texttt{3PAr} & Fr\'equence de tir ext\'erieur : proportion des tentatives pris derri\`ere l'arc ($\text{3PA}/\text{FGA}$). \\
+\texttt{TS\%} & Efficacit\'e globale int\'egrant tirs \`a 2~pts, 3~pts et lancers-francs en une seule mesure. \\
+\texttt{USG\%} & Volume de responsabilit\'es : \% des possessions d'\'equipe conclues par ce joueur. \\
+\texttt{AST\%} & Cr\'eation : \% des paniers des co\'equipiers assist\'es par ce joueur. \\
+\texttt{TRB\%} & Contr\^ole du rebond : \% des rebonds disponibles capt\'es sur le parquet. \\
+\texttt{BLK\%} & Pr\'esence int\'erieure d\'efensive : \% de tirs \`a 2 pts adverses contr\'es. \\
+\texttt{STL\%} & Activit\'e d\'efensive p\'eriph\'erique : \% de possessions adverses conclues par un ballon vol\'e. \\
+\texttt{BPM} & Impact net global : diff\'erentiel de points produit pour 100 possessions vs un joueur moyen. \\
 \bottomrule
 \end{tabularx}
 \end{center}
-\vspace{-2pt}
+\vspace{-1pt}
 
-\begin{center}
-\textbf{\large Comment allons-nous aborder la question ?}
-\end{center}
-\vspace{-2pt}
-Corentin examinera si la fr\'equence de tir ext\'erieur (\texttt{3PAr}) et la cr\'eation (\texttt{AST\%}) pr\'esentent encore des \'ecarts statistiquement significatifs entre les cinq postes historiques, \`a l'aide de tests d'ANOVA ou de Kruskal-Wallis. Il mod\'elisera ensuite l'impact global (\texttt{BPM}) par r\'egression lin\'eaire multiple pour identifier les comp\'etences cl\'es du basket moderne.
-
-[Nom du bin\^ome] r\'ealisera une ACP norm\'ee sur les ratios de jeu standardis\'es afin de d\'egager les composantes latentes ind\'ependantes (ex. volume de cr\'eation vs impact physique sous le panier). Il appliquera ensuite un partitionnement non supervis\'e (K-Means et CAH) sur ces coordonn\'ees factorielles pour d\'ecouvrir les v\'eritables arch\'etypes fonctionnels (\emph{3-and-D}, \emph{Playmaking Big}, \emph{Rim Protector}), et confrontera ces r\'esultats aux postes d'origine via une table de contingence.
-
-\newpage
-
-\begin{center}
-\textbf{\Large S\'election et nettoyage des donn\'ees}
-\end{center}
-
-\vspace{1pt}
-\begin{center}
-\textbf{\large De 736 observations \`a 385 joueurs}
-\end{center}
-\vspace{-2pt}
-Le tableau brut comprend des lignes r\'ep\'et\'ees correspondant aux en-t\^etes de pagination HTML de Basketball-Reference, que nous avons imm\'ediatement \'elimin\'ees. 
-
-Lorsqu'un joueur a chang\'e de franchise durant la saison, la source fournit une ligne par franchise fr\'equent\'ee ainsi qu'une ligne agr\'eg\'ee d\'enomm\'ee \texttt{TOT} (\emph{Total}). Nous avons conserv\'e uniquement cette ligne synth\'etique afin d'\'evaluer chaque athl\`ete sur l'ensemble de son exercice r\'egulier, r\'eduisant l'effectif \`a 573 individus uniques. Nous avons \'egalement harmonis\'e les d\'esignations de postes hybrides (ex. \texttt{PG-SG}) vers le poste dominant. Enfin, les taux de r\'eussite aux tirs ext\'erieurs pr\'esentant des valeurs manquantes pour les joueurs n'ayant tent\'e aucun tir lointain ont \'et\'e imput\'es \`a 0,0.
-
+%-------- PREMIERS CONSTATS --------
 \vspace{2pt}
-\begin{center}
-\textbf{\large Pourquoi avons-nous fix\'e un seuil \`a 400 minutes ?}
-\end{center}
-\vspace{-2pt}
-\`A ce stade, plusieurs dizaines de joueurs affichent des valeurs extr\^emes d\'enu\'ees de sens statistique en raison d'un temps de jeu insignifiant. 
+\noindent\textbf{\large 3. Premiers constats statistiques}
 
-Chez Markquis Nowell, par exemple, le \texttt{BPM} atteint $+43,3$ et le \texttt{PER} $55,5$, pour seulement 4 minutes disput\'ees sur l'ann\'ee enti\`ere. Chez Hamidou Diallo, le \texttt{BPM} grimpe \`a $+18,5$ en 5 minutes. \`A l'oppos\'e, Trey Jemison enregistre un \texttt{BPM} catastrophique de $-33,9$ pour une seule minute de jeu, et Kenneth Lofton Jr. cumule $-32,2$ en 9 minutes. L'inclusion de ces observations cr\'eerait des leviers artificiels d\'esastreux pour l'ACP et la classification.
-
-Nous avons donc restreint l'\'echantillon aux joueurs ayant cumul\'e au moins 400 minutes sur la saison (soit l'\'equivalent d'environ 5 \`a 6 minutes par match ou une vingtaine de rencontres r\'eguli\`eres). Ce filtre \'ecarte 188 profils anecdotiques sans amputer la moindre rotation r\'eguli\`ere des franchises. L'\'echantillon final compte ainsi \textbf{385 joueurs}, r\'epartis de fa\c con \'equilibr\'ee entre les postes nominaux : 84 arri\`eres (SG), 82 ailiers (SF), 77 ailiers forts (PF), 71 meneurs (PG) et 71 pivots (C).
-
-\vspace{2pt}
-\begin{center}
-\textbf{\large Que montre l'\'echantillon apr\`es nettoyage ?}
-\end{center}
-
-\vspace{-4pt}
+\smallskip
 \begin{center}
 \small
-\begin{tabular}{lrrrrr}
+\begin{tabular}{@{} l r r r r r @{}}
 \toprule
-\textbf{Indicateur} & \textbf{Effectif} & \textbf{Minimum} & \textbf{1\textsuperscript{er} Quartile} & \textbf{M\'ediane} & \textbf{Maximum} \\
+\textbf{Indicateur} & \textbf{Min} & \textbf{Q1} & \textbf{M\'ediane} & \textbf{Moyenne} & \textbf{Max} \\
 \midrule
-Fr\'equence \`a 3 points (\texttt{3PAr}) & 385 & 0,00 & 0,29 & 0,42 & 0,94 \\
-Efficacit\'e globale (\texttt{TS\%}) & 385 & 40,8\,\% & 54,8\,\% & 57,6\,\% & 73,8\,\% \\
-Taux d'usage (\texttt{USG\%}) & 385 & 5,3\,\% & 14,5\,\% & 17,5\,\% & 39,6\,\% \\
-Passes d\'ecisives (\texttt{AST\%}) & 385 & 3,1\,\% & 8,1\,\% & 12,3\,\% & 45,1\,\% \\
-Rebonds totaux (\texttt{TRB\%}) & 385 & 3,3\,\% & 6,8\,\% & 8,9\,\% & 29,3\,\% \\
-Contres (\texttt{BLK\%}) & 385 & 0,1\,\% & 0,9\,\% & 1,5\,\% & 10,0\,\% \\
-Impact global (\texttt{BPM}) & 385 & $-9,00$ & $-2,30$ & $-0,80$ & $+13,10$ \\
+\texttt{3PAr} & 0{,}00 & 0{,}29 & 0{,}42 & 0{,}41 & 0{,}94 \\
+\texttt{TS\%}   & 40{,}8\,\% & 54{,}8\,\% & 57{,}6\,\% & 57{,}6\,\% & 73{,}8\,\% \\
+\texttt{USG\%}  & 5{,}3\,\% & 14{,}5\,\% & 17{,}5\,\% & 18{,}7\,\% & 39{,}6\,\% \\
+\texttt{AST\%}  & 3{,}1\,\% & 8{,}1\,\% & 12{,}3\,\% & 15{,}0\,\% & 45{,}1\,\% \\
+\texttt{TRB\%}  & 3{,}3\,\% & 6{,}8\,\% & 8{,}9\,\% & 10{,}1\,\% & 29{,}3\,\% \\
+\texttt{BLK\%}  & 0{,}1\,\% & 0{,}9\,\% & 1{,}5\,\% & 1{,}9\,\% & 10{,}0\,\% \\
+\texttt{BPM}    & $-9{,}00$ & $-2{,}30$ & $-0{,}80$ & $-0{,}53$ & $+13{,}10$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-\vspace{-3pt}
 
-La m\'ediane du ratio \texttt{3PAr} s'\'etablit \`a 0,42 : plus de quatre tirs sur dix proviennent d\'esormais de l'arri\`ere de l'arc chez un joueur moyen. La dispersion de ce tir chez les ailiers forts (\texttt{PF}), qui s'\'etend de 0\,\% \`a plus de 75\,\%, sugg\`ere une tr\`es forte h\'et\'erog\'en\'eit\'e interne au sein d'un m\^eme poste. Par ailleurs, le lien n\'egatif structurel observ\'e entre le rebond (\texttt{TRB\%}) et le tir ext\'erieur ($r = -0,58$) indique que l'espace des performances sera id\'ealement r\'esum\'e par une ACP.
+\smallskip
+La m\'ediane du ratio \texttt{3PAr} (\textbf{0{,}42}) montre que \textbf{plus de quatre tirs sur dix} proviennent d\'esormais de l'arri\`ere de l'arc pour un joueur r\'egulier NBA moyen. Par ailleurs, la forte corr\'elation n\'egative observ\'ee entre \texttt{TRB\%} et \texttt{3PAr} ($r \approx -0{,}58$) et la corr\'elation positive entre \texttt{TRB\%} et \texttt{BLK\%} ($r \approx +0{,}67$) illustrent que les variables sont loin d'\^etre ind\'ependantes. Cette structure de d\'ependance est pr\'ecis\'ement le probl\`eme que l'ACP est con\c cue pour r\'esoudre.
 
-\textbf{Limites et questions ouvertes :} Les statistiques individuelles de feuille de match mesurent imparfaitement l'activit\'e d\'efensive sans ballon (placement dissuasif, communication). De plus, l'attribution d'un poste unique dans la source d'origine reste conventionnelle. Enfin, nous devrons tester la sensibilit\'e du partitionnement au nombre d'axes factoriels retenus lors de l'ACP.
+\newpage
+
+%-------- METHODOLOGIE --------
+\noindent\textbf{\large 4. D\'emarche m\'ethodologique}
+
+\smallskip
+Le projet mobilise les trois familles de m\'ethodes du cours ANDO :
+
+\smallskip
+\noindent\textbf{Partie I --- Statistique inf\'erentielle} \hfill \textit{r\'ealis\'ee par [Nom du bin\^ome]}
+
+Les postes officiels structurent-ils encore les comportements de tir et de cr\'eation de jeu ? Pour le tester, on confrontera les distributions de \texttt{3PAr} et \texttt{AST\%} entre les cinq postes \`a l'aide d'un test de Kruskal-Wallis (apr\`es v\'erification de la normalit\'e), compl\'et\'e par des comparaisons post-hoc par paires. On cherchera \'egalement \`a quantifier les liens entre les indicateurs de performance et l'impact global (\texttt{BPM}) : y a-t-il une ou plusieurs variables qui ressortent comme les plus pr\'edictives ?
+
+\smallskip
+\noindent\textbf{Partie II --- R\'eduction dimensionnelle et partitionnement} \hfill \textit{r\'ealis\'ee par Corentin SABATIER}
+
+\textit{ACP norm\'ee.} Les huit variables retenues sont fortement corr\'el\'ees et d'ordres de grandeur diff\'erents. L'ACP, appliqu\'ee sur les donn\'ees centr\'ees-r\'eduites, transforme cet espace de dimension 8 en un ensemble d'axes orthogonaux (d\'ecorr\'el\'es) class\'es par variance d\'ecroissante. Les premiers axes concentrent l'essentiel de l'information et permettent une repr\'esentation visuelle en 2D ou 3D des 385 joueurs. On interpr\'etera les axes \`a la lumi\`ere du cercle des corr\'elations : on attend un Axe 1 opposant cr\'eation ext\'erieure et ma\^itrise du rebond, et un Axe 2 liant efficacit\'e et impact global.
+
+\textit{Clustering non supervis\'e.} La classification est effectu\'ee sur les coordonn\'ees factorielles de l'ACP (et non sur les variables brutes) pour \'eliminer le bruit r\'esiduel et travailler sur des dimensions d\'ecorr\'el\'ees. La classification ascendante hi\'erarchique (CAH, crit\`ere de Ward) fournira un dendrogramme permettant d'identifier visuellement le nombre de classes pertinent. On validera ce choix par la m\'ethode du coude sur l'inertie intra-classe et par le coefficient de Silhouette, avant d'effectuer un partitionnement final par K-means. La table de contingence croisant les clusters obtenus et les cinq postes officiels permettra de mesurer dans quelle mesure les postes historiques correspondent --- ou non --- aux r\^oles r\'eels observ\'es dans les donn\'ees.
+
+\vspace{4pt}
+\noindent\textbf{\large 5. Limites identifi\'ees}
+
+\smallskip
+Trois points restent ouverts pour la suite. Premi\`erement, les statistiques de feuille de match sous-estiment l'activit\'e d\'efensive sans ballon (placement dissuasif, communication, switches) ; les indicateurs \texttt{BLK\%} et \texttt{STL\%} n'en capturent qu'une partie. Deuxi\`emement, l'attribution d'un poste unique par la source est conventionnelle et peut masquer les situations o\`u un joueur change syst\'ematiquement de r\^ole selon les contextes de match. Troisi\`emement, la sensibilit\'e du clustering au nombre d'axes de l'ACP retenus devra \^etre \'etudi\'ee pour s'assurer de la robustesse des arch\'etypes identifi\'es.
 
 \end{document}
